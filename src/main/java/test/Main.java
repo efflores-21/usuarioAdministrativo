@@ -1,5 +1,6 @@
 package test;
 
+import model.rol;
 import model.usuarioAdministrativo;
 import services.IDAO;
 import services.DAO;
@@ -13,6 +14,16 @@ public class Main {
         usuarioAdministrativo user2 = new usuarioAdministrativo("usuario2","numero2");
         dao.create(user1);
         dao.create(user2);
+
+        rol rolAdmin = new rol();
+        rolAdmin.setNombre("ADMIN");
+        rolAdmin.setUsuario(user1);
+        dao.create(rolAdmin);
+
+        rol rolUser = new rol();
+        rolUser.setNombre("USER");
+        rolUser.setUsuario(user1);
+        dao.create(rolUser);
 
         System.out.println("Lista de usuarios");
         dao.listAll().forEach(System.out::println);

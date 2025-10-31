@@ -5,6 +5,7 @@
              version="3.2">
     <persistence-unit name="examenpoo">
         <class>model.usuarioAdministrativo</class>
+        <class>model.rol</class>
         <properties>
         <property name="jakarta.persistence.jdbc.driver"
                   value="org.postgresql.Driver"/>

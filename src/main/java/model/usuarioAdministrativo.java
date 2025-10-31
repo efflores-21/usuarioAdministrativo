@@ -22,6 +22,9 @@ public class usuarioAdministrativo {
     @Column(nullable = false)
     private Boolean activo = true;
 
+    @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL)
+    private java.util.Set<rol> roles;
+
     public Integer getId() {
         return id;
     }
